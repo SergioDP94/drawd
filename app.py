@@ -86,15 +86,23 @@ if data is not None:
         ax3.set_xlabel("Días bajo el máximo")
         st.pyplot(fig3)
 
-    # Tabla de datos recientes
+    # --- TABLA DE DATOS RECIENTES (Corregida) ---
     st.subheader("Datos Detallados (Últimos 10 días)")
+    
+    # Creamos el diccionario asegurando que todos tengan el mismo índice que 'rets'
+    # que es el que ya no tiene el primer valor nulo.
     resumen = pd.DataFrame({
-        "Precio": data,
+        "Precio": data.loc[rets.index], # Sincronizamos el precio con los retornos
         "Retorno": rets,
         "Drawdown": drawdowns,
         "Días en Caída": duracion
     }).tail(10)
-    st.dataframe(resumen.style.format({"Precio": "{:.2f}", "Retorno": "{:.2%}", "Drawdown": "{:.2%}"}))
+    
+    st.dataframe(resumen.style.format({
+        "Precio": "{:.2f}", 
+        "Retorno": "{:.2%}", 
+        "Drawdown": "{:.2%}"
+    }))
 
 else:
     st.error("No se encontraron datos para el ticker ingresado. Verifica el símbolo.")
